@@ -1,0 +1,44 @@
+type Level {
+    id: ID!
+    nama: String!
+    created_at: DateTime
+    updated_at: DateTime
+    deleted_at: DateTime
+}
+
+input CreateLevelInput {
+    nama: String!
+}
+
+input UpdateLevelInput {
+    nama: String!
+}
+
+type Query {
+    allLevel: [Level!]! @all(model: "App\\Models\\Level\\Level")
+
+    level(id: ID! @eq(key: "id")): Level
+        @find(model: "App\\Models\\Level\\Level")
+
+    levelByNama(nama: String! @where(operator: "like", key: "nama")): [Level!]!
+        @all(model: "App\\Models\\Level\\Level")
+}
+
+type Mutation {
+    createLevel(input: CreateLevelInput! @spread): Level
+        @create(model: "App\\Models\\Level\\Level")
+    updateLevel(
+        id: ID! @eq(key: "id")
+        input: UpdateLevelInput! @spread
+    ): Level @update(model: "App\\Models\\Level\\Level")
+    deleteLevel(id: ID! @eq(key: "id")): Level
+        @delete(model: "App\\Models\\Level\\Level")
+    restoreLevel(id: ID!): Level
+        @field(
+            resolver: "App\\GraphQL\\Level\\Mutations\\LevelMutation@restore"
+        )
+    forcedDeleteLevel(id: ID!): Level
+        @field(
+            resolver: "App\\GraphQL\\Level\\Mutations\\LevelMutation@forcedDelete"
+        )
+}
