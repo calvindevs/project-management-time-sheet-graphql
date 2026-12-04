@@ -1,0 +1,75 @@
+type UserProfile {
+    id: ID!
+    user_id: ID!
+    nama_lengkap: String!
+    nrp: String!
+    alamat: String
+    foto: String
+    bagian_id: Int
+    level_id: Int
+    status_id: Int
+    created_at: DateTime
+    updated_at: DateTime
+    deleted_at: DateTime
+
+    user: User @belongsTo
+    bagian: Bagian @belongsTo
+    level: Level @belongsTo
+    status: Status @belongsTo
+}
+
+input CreateUserProfileInput {
+    user_id: ID!
+    nama_lengkap: String!
+    nrp: String!
+    alamat: String
+    foto: String
+    bagian_id: Int
+    level_id: Int
+    status_id: Int
+}
+
+input UpdateUserProfileInput {
+    nama_lengkap: String
+    nrp: String
+    alamat: String
+    foto: String
+    bagian_id: Int
+    level_id: Int
+    status_id: Int
+}
+
+type Query {
+    allUserProfiles: [UserProfile!]!
+        @all(model: "App\\Models\\UserProfile\\UserProfile")
+
+    userProfile(id: ID! @eq): UserProfile
+        @find(model: "App\\Models\\UserProfile\\UserProfile")
+
+    userProfileByNama(
+        nama_lengkap: String! @where(operator: "like", key: "nama_lengkap")
+    ): [UserProfile!]! @all(model: "App\\Models\\UserProfile\\UserProfile")
+
+    userProfileByAlamat(
+        alamat: String! @where(operator: "like", key: "alamat")
+    ): [UserProfile!]! @all(model: "App\\Models\\UserProfile\\UserProfile")
+}
+
+type Mutation {
+    createUserProfile(input: CreateUserProfileInput! @spread): UserProfile
+        @create(model: "App\\Models\\UserProfile\\UserProfile")
+    updateUserProfile(
+        id: ID! @eq(key: "id")
+        input: UpdateUserProfileInput! @spread
+    ): UserProfile @update(model: "App\\Models\\UserProfile\\UserProfile")
+    deleteUserProfile(id: ID! @eq(key: "id")): UserProfile
+        @delete(model: "App\\Models\\UserProfile\\UserProfile")
+    restoreUserProfile(id: ID!): UserProfile
+        @field(
+            resolver: "App\\GraphQL\\User\\Mutations\\UserProfileMutation@restore"
+        )
+    forceDeleteUserProfile(id: ID!): UserProfile
+        @field(
+            resolver: "App\\GraphQL\\User\\Mutations\\UserProfileMutation@forceDelete"
+        )
+}
