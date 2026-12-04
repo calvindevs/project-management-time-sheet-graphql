@@ -5,3 +5,5 @@ scalar DateTime
     @scalar(class: "Nuwave\\Lighthouse\\Schema\\Types\\Scalars\\DateTime")
 #import ./Bagian/schema.graphql
 #import ./Level/schema.graphql
+#import ./Status/schema.graphql
+#import ./User/schema.graphql

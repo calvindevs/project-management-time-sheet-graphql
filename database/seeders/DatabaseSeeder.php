@@ -17,7 +17,8 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             BagianSeeder::class,
-            LevelSeeder::class
+            LevelSeeder::class,
+            StatusSeeder::class,
         ]);
     }
 }

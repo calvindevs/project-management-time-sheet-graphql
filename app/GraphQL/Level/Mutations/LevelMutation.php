@@ -13,7 +13,7 @@ class LevelMutation
         return $level;
     }
 
-    public function forcedDelete($_, array $args)
+    public function forceDelete($_, array $args)
     {
         $level = Level::withTrashed()->findOrFail($args['id']);
         $level->forceDelete();
