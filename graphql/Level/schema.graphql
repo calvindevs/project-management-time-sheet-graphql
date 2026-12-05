@@ -14,7 +14,7 @@ input UpdateLevelInput {
     nama: String!
 }
 
-type Query {
+extend type Query {
     allLevel: [Level!]! @all(model: "App\\Models\\Level\\Level")
 
     level(id: ID! @eq(key: "id")): Level
@@ -24,7 +24,7 @@ type Query {
         @all(model: "App\\Models\\Level\\Level")
 }
 
-type Mutation {
+extend type Mutation {
     createLevel(input: CreateLevelInput! @spread): Level
         @create(model: "App\\Models\\Level\\Level")
     updateLevel(

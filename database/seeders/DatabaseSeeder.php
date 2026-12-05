@@ -17,10 +17,13 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             UserSeeder::class,
-            UserProfileSeeder::class,
             BagianSeeder::class,
             LevelSeeder::class,
             StatusSeeder::class,
+            UserProfileSeeder::class,
+            ProyekSeeder::class,
+            ModeJamKerjaSeeder::class,
+            StatusJamKerjaSeeder::class
         ]);
     }
 }

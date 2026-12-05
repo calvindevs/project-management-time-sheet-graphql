@@ -14,7 +14,7 @@ input UpdateStatusInput {
     nama: String!
 }
 
-type Query {
+extend type Query {
     allStatus: [Status!]! @all(model: "App\\Models\\Status\\Status")
 
     status(id: ID! @eq(key: "id")): Status
@@ -24,7 +24,7 @@ type Query {
         @all(model: "App\\Models\\Status\\Status")
 }
 
-type Mutation {
+extend type Mutation {
     createStatus(input: CreateStatusInput! @spread): Status
         @create(model: "App\\Models\\Status\\Status")
     updateStatus(

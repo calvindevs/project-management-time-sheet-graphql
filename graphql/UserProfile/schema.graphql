@@ -39,7 +39,7 @@ input UpdateUserProfileInput {
     status_id: Int
 }
 
-type Query {
+extend type Query {
     allUserProfiles: [UserProfile!]!
         @all(model: "App\\Models\\UserProfile\\UserProfile")
 
@@ -55,7 +55,7 @@ type Query {
     ): [UserProfile!]! @all(model: "App\\Models\\UserProfile\\UserProfile")
 }
 
-type Mutation {
+extend type Mutation {
     createUserProfile(input: CreateUserProfileInput! @spread): UserProfile
         @create(model: "App\\Models\\UserProfile\\UserProfile")
     updateUserProfile(
@@ -66,10 +66,10 @@ type Mutation {
         @delete(model: "App\\Models\\UserProfile\\UserProfile")
     restoreUserProfile(id: ID!): UserProfile
         @field(
-            resolver: "App\\GraphQL\\User\\Mutations\\UserProfileMutation@restore"
+            resolver: "App\\GraphQL\\UserProfile\\Mutations\\UserProfileMutation@restore"
         )
     forceDeleteUserProfile(id: ID!): UserProfile
         @field(
-            resolver: "App\\GraphQL\\User\\Mutations\\UserProfileMutation@forceDelete"
+            resolver: "App\\GraphQL\\UserProfile\\Mutations\\UserProfileMutation@forceDelete"
         )
 }

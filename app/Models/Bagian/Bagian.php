@@ -9,7 +9,7 @@ class Bagian extends Model
     protected $table = 'bagian';
     protected $primaryKey = 'id';
     protected $fillable = [
-        'name'
+        'nama'
     ];
     protected $casts = [
         'created_at' => 'datetime',

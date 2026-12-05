@@ -10,11 +10,10 @@ input CreateBagianInput {
 }
 
 input UpdateBagianInput {
-    id: ID!
-    nama: String!
+    nama: String
 }
 
-type Query {
+extend type Query {
     allBagian: [Bagian!]! @all(model: "App\\Models\\Bagian\\Bagian")
 
     bagian(id: ID! @eq(key: "id")): Bagian
@@ -25,10 +24,10 @@ type Query {
     ): [Bagian!]!   @all(model: "App\\Models\\Bagian\\Bagian")
 }
 
-type Mutation {
+extend type Mutation {
     createBagian(input: CreateBagianInput! @spread): Bagian
         @create(model: "App\\Models\\Bagian\\Bagian")
-    updateBagian(input: UpdateBagianInput! @spread): Bagian
+    updateBagian(id: ID! input: UpdateBagianInput! @spread): Bagian
         @update(model: "App\\Models\\Bagian\\Bagian")
     deleteBagian(id: ID! @eq(key: "id")): Bagian
         @delete(model: "App\\Models\\Bagian\\Bagian")

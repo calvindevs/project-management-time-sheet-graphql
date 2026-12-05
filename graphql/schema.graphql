@@ -1,6 +1,7 @@
 type Query
 type Mutation
 
+scalar Date @scalar(class: "Nuwave\\Lighthouse\\Schema\\Types\\Scalars\\Date")
 scalar DateTime
     @scalar(class: "Nuwave\\Lighthouse\\Schema\\Types\\Scalars\\DateTime")
 #import ./Bagian/schema.graphql
@@ -8,3 +9,6 @@ scalar DateTime
 #import ./Status/schema.graphql
 #import ./User/schema.graphql
 #import ./UserProfile/schema.graphql
+#import ./Proyek/schema.graphql
+#import ./ModeJamKerja/schema.graphql
+#import ./StatusJamKerja/schema.graphql
