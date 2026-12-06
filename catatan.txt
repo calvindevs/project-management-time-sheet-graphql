@@ -1,0 +1,1 @@
+tambahin relasi di schema graphql, dan perbaiki model yang blm ada relasi

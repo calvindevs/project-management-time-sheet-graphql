@@ -3,7 +3,9 @@
 namespace App\Models\UserProfile;
 
 use App\Models\Bagian\Bagian;
+use App\Models\Lembur\Lembur;
 use App\Models\Level\Level;
+use App\Models\ProyekUser\ProyekUser;
 use App\Models\Status\Status;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
@@ -43,5 +45,13 @@ class UserProfile extends Model
 
     public function status(){
         return $this->belongsTo(Status::class);
+    }
+
+    public function proyekUser(){
+        return $this->hasMany(ProyekUser::class);
+    }
+
+    public function lembur(){
+        return $this->hasMany(Lembur::class);
     }
 }

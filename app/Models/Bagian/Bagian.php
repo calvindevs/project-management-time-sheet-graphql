@@ -2,6 +2,8 @@
 
 namespace App\Models\Bagian;
 
+use App\Models\Aktivitas\Aktivitas;
+use App\Models\UserProfile\UserProfile;
 use Illuminate\Database\Eloquent\Model;
 
 class Bagian extends Model
@@ -17,4 +19,12 @@ class Bagian extends Model
     ];
 
     public $timestamps = true;
+
+    public function userProfiles(){
+        return $this->hasMany(UserProfile::class);
+    }
+
+    public function aktivitas(){
+        return $this->hasMany(Aktivitas::class);
+    }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Models\Status;
 
+use App\Models\UserProfile\UserProfile;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -18,4 +19,8 @@ class Status extends Model
         'updated_at' => 'datetime',
         'deleted_at' => 'datetime'
     ];
+
+    public function userProfiles(){
+        return $this->hasMany(UserProfile::class);
+    }
 }

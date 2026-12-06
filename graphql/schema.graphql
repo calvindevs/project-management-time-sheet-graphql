@@ -7,8 +7,11 @@ scalar DateTime
 #import ./Bagian/schema.graphql
 #import ./Level/schema.graphql
 #import ./Status/schema.graphql
+#import ./ModeJamKerja/schema.graphql
+#import ./StatusJamKerja/schema.graphql
+#import ./JenisPesan/schema.graphql
 #import ./User/schema.graphql
 #import ./UserProfile/schema.graphql
 #import ./Proyek/schema.graphql
-#import ./ModeJamKerja/schema.graphql
-#import ./StatusJamKerja/schema.graphql
+#import ./ProyekUser/schema.graphql
+#import ./Aktivitas/schema.graphql

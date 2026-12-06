@@ -2,6 +2,8 @@
 
 namespace App\Models\Proyek;
 
+use App\Models\Lembur\Lembur;
+use App\Models\ProyekUser\ProyekUser;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -21,4 +23,12 @@ class Proyek extends Model
         'updated_at' => 'datetime',
         'deleted_at' => 'datetime'
     ];
+
+    public function proyekUsers(){
+        return $this->hasMany(ProyekUser::class);
+    }
+
+    public function lembur(){
+        return $this->hasMany(Lembur::class);
+    }
 }
