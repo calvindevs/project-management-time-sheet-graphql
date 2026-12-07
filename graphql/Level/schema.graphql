@@ -4,6 +4,8 @@ type Level {
     created_at: DateTime
     updated_at: DateTime
     deleted_at: DateTime
+
+    user_profile: [UserProfile!]! @hasMany(relation: "userProfiles")
 }
 
 input CreateLevelInput {

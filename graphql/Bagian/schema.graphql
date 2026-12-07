@@ -3,6 +3,9 @@ type Bagian {
     nama: String!
     created_at: DateTime
     updated_at: DateTime
+
+    user_profile: [UserProfile!]! @hasMany(relation: "userProfiles")
+    aktivitas: [Aktivitas!]! @hasMany
 }
 
 input CreateBagianInput {

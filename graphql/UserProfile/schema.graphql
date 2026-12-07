@@ -16,6 +16,8 @@ type UserProfile {
     bagian: Bagian @belongsTo
     level: Level @belongsTo
     status: Status @belongsTo
+    proyek_user: [ProyekUser!]! @hasMany(relation: "proyekUser")
+    lembur: [Lembur!]! @hasMany
 }
 
 input CreateUserProfileInput {

@@ -5,6 +5,8 @@ type Aktivitas {
     nama: String!
     created_at: DateTime
     updated_at: DateTime
+
+    bagian: Bagian @belongsTo
 }
 
 input CreateAktivitasInput {

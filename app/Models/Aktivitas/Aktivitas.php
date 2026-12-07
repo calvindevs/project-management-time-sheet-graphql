@@ -24,6 +24,6 @@ class Aktivitas extends Model
 
     public function bagian()
     {
-        return $this->belongsTo(Bagian::class);
+        return $this->belongsTo(Bagian::class); 
     }
 }

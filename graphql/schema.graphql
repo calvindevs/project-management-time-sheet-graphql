@@ -15,3 +15,4 @@ scalar DateTime
 #import ./Proyek/schema.graphql
 #import ./ProyekUser/schema.graphql
 #import ./Aktivitas/schema.graphql
+#import ./Lembur/schema.graphql

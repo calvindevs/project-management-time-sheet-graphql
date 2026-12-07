@@ -7,25 +7,22 @@ type ProyekUser {
     deleted_at: DateTime
 
     proyek: Proyek @belongsTo
-    user_profile: UserProfile @belongsTo
+    user_profile: UserProfile @belongsTo(relation: "userProfile")
 }
 
 input CreateProyekUserInput {
-    user_profile_id: String!
+    proyek_id: ID!
+    user_profile_id: ID!
 }
 
 input UpdateProyekUserInput {
-    user_profile_id: String
+    proyek_id: ID
+    user_profile_id: ID
 }
 
 extend type Query {
     allProyekUser: [ProyekUser!]!
         @all(model: "App\\Models\\ProyekUser\\ProyekUser")
-
-    getProyekUser(search: String): [ProyekUser!]!
-        @field(
-            resolver: "App\\GraphQL\\ProyekUser\\Queries\\ProyekUserQuery@getProyekUser"
-        )
 }
 
 extend type Mutation {

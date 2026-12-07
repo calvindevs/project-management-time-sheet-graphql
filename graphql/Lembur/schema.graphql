@@ -1,0 +1,42 @@
+type Lembur {
+    id: ID!
+    user_profile_id: ID!
+    proyek_id: ID!
+    tanggal: Date!
+    created_at: DateTime
+    updated_at: DateTime
+    deleted_at: DateTime
+
+    user_profile: UserProfile @belongsTo(relation: "userProfile")
+    proyek: Proyek @belongsTo
+}
+
+input CreateLemburInput {
+    user_profile_id: ID!
+    proyek_id: ID!
+    tanggal: Date!
+}
+
+input UpdateLemburInput {
+    user_profile_id: ID
+    proyek_id: ID
+    tanggal: Date
+}
+
+extend type Query {
+    allLembur: [Lembur!]! @all(model: "App\\Models\\Lembur\\Lembur")
+
+    lembur(id: ID! @eq(key: "id")): Lembur
+        @find(model: "App\\Models\\Lembur\\Lembur")
+}
+
+extend type Mutation {
+    createLembur(input: CreateLemburInput! @spread): Lembur
+        @create(model: "App\\Models\\Lembur\\Lembur")
+    updateLembur(
+        id: ID! @eq(key: "id")
+        input: UpdateLemburInput! @spread
+    ): Lembur @update(model: "App\\Models\\Lembur\\Lembur")
+    deleteLembur(id: ID! @eq(key: "id")): Lembur
+        @delete(model: "App\\Models\\Lembur\\Lembur")
+}
