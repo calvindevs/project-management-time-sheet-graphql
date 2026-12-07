@@ -10,6 +10,9 @@ type Proyek {
 
     proyek_user: [ProyekUser!]! @hasMany(relation: "proyekUsers")
     lembur: [Lembur!]! @hasMany
+    jam_kerja: [JamKerja!]! @hasMany(relation: "jamKerja")
+    keterangan: [Keterangan!]! @hasMany
+    jam_per_tanggal: [JamPerTanggal!]! @hasMany(relation: "jamPerTanggal")
 }
 
 input CreateProyekInput {

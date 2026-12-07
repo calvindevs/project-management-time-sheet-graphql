@@ -19,9 +19,9 @@ class ModeJamKerjaSeeder extends Seeder
             "fleksibel"
         ];
 
-        foreach ($data as $nama) {
-            ModeJamKerja::create([
-                'nama' => $nama
+        foreach ($data as $namaMode) {
+            ModeJamKerja::firstOrCreate([
+                'nama' => $namaMode
             ]);
         }
     }

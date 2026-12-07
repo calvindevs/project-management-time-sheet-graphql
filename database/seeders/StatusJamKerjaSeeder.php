@@ -18,9 +18,9 @@ class StatusJamKerjaSeeder extends Seeder
             "nonaktif",
         ];
 
-        foreach ($data as $nama) {
-            StatusJamKerja::create([
-                'nama' => $nama
+        foreach ($data as $namaStatusJamKerja) {
+            StatusJamKerja::firstOrCreate([
+                'nama' => $namaStatusJamKerja
             ]);
         }
     }

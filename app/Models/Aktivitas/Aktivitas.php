@@ -3,6 +3,7 @@
 namespace App\Models\Aktivitas;
 
 use App\Models\Bagian\Bagian;
+use App\Models\JamKerja\JamKerja;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -25,5 +26,9 @@ class Aktivitas extends Model
     public function bagian()
     {
         return $this->belongsTo(Bagian::class); 
+    }
+
+    public function jamKerja(){
+        return $this->hasMany(JamKerja::class);
     }
 }

@@ -39,4 +39,12 @@ extend type Mutation {
     ): Lembur @update(model: "App\\Models\\Lembur\\Lembur")
     deleteLembur(id: ID! @eq(key: "id")): Lembur
         @delete(model: "App\\Models\\Lembur\\Lembur")
+    restoreLembur(id: ID! @eq(key: "id")): Lembur
+        @field(
+            resolver: "App\\GraphQL\\Lembur\\Mutations\\LemburMutation@restore"
+        )
+    forceDeleteLembur(id: ID! @eq(key: "id")): Lembur
+        @field(
+            resolver: "App\\GraphQL\\Lembur\\Mutations\\LemburMutation@forceDelete"
+        )
 }

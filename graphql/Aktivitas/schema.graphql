@@ -7,6 +7,7 @@ type Aktivitas {
     updated_at: DateTime
 
     bagian: Bagian @belongsTo
+    jam_kerja: [JamKerja!]! @hasMany(relation: "jamKerja")
 }
 
 input CreateAktivitasInput {

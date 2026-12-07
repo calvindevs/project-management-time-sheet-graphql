@@ -2,6 +2,9 @@
 
 namespace App\Models\Proyek;
 
+use App\Models\JamKerja\JamKerja;
+use App\Models\JamPerTanggal\JamPerTanggal;
+use App\Models\Keterangan\Keterangan;
 use App\Models\Lembur\Lembur;
 use App\Models\ProyekUser\ProyekUser;
 use Illuminate\Database\Eloquent\Model;
@@ -24,11 +27,24 @@ class Proyek extends Model
         'deleted_at' => 'datetime'
     ];
 
-    public function proyekUsers(){
+    public function proyekUsers()
+    {
         return $this->hasMany(ProyekUser::class);
     }
 
-    public function lembur(){
+    public function lembur()
+    {
         return $this->hasMany(Lembur::class);
     }
+
+    public function jamKerja()
+    {
+        return $this->hasMany(JamKerja::class);
+    }
+
+    public function keterangan(){
+        return $this->hasMany(Keterangan::class);
+    }
+
+    public function jamPerTanggal() { return $this->hasMany(JamPerTanggal::class); }
 }

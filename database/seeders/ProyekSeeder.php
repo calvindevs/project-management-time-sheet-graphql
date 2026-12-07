@@ -10,7 +10,7 @@ class ProyekSeeder extends Seeder
 {
     public function run(): void
     {
-        $proyek = [
+        $data = [
             [
                 'kode' => 'PRJ001',
                 'nama' => 'Sistem Informasi Pengelolaan Database',
@@ -43,8 +43,8 @@ class ProyekSeeder extends Seeder
             ],
         ];
 
-        foreach ($proyek as $data) {
-            Proyek::create($data);
+        foreach ($data as $proyek) {
+            Proyek::updateOrCreate(['kode' => $proyek['kode']], $proyek);
         }
     }
 }

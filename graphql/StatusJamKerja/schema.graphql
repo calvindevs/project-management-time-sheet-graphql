@@ -4,6 +4,8 @@ type StatusJamKerja {
     created_at: DateTime
     updated_at: DateTime
     deleted_at: DateTime
+
+    jam_kerja: [JamKerja!]! @hasMany(relation: "jamKerja")
 }
 
 input CreateStatusJamKerjaInput {

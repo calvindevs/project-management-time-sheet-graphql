@@ -3,6 +3,7 @@
 namespace App\Models\Bagian;
 
 use App\Models\Aktivitas\Aktivitas;
+use App\Models\Keterangan\Keterangan;
 use App\Models\UserProfile\UserProfile;
 use Illuminate\Database\Eloquent\Model;
 
@@ -26,5 +27,9 @@ class Bagian extends Model
 
     public function aktivitas(){
         return $this->hasMany(Aktivitas::class);
+    }
+
+    public function keterangan(){
+        return $this->hasMany(Keterangan::class);
     }
 }

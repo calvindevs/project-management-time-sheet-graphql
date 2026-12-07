@@ -15,7 +15,7 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         $data = [
-             [
+            [
                 'name' => 'Calvin',
                 'email' => 'calvin@email.com',
                 'password' => Hash::make('password'),
@@ -37,8 +37,8 @@ class UserSeeder extends Seeder
             ],
         ];
 
-        foreach ($data as $nama) {
-            User::create($nama);
+        foreach ($data as $namaUser) {
+            User::updateOrCreate(['email' => $namaUser['email']], $namaUser);
         }
     }
 }

@@ -23,9 +23,9 @@ class LevelSeeder extends Seeder
             'Staff'
         ];
 
-        foreach ($data as $nama) {
+        foreach ($data as $namaLevel) {
             Level::firstOrCreate([
-                'nama' => $nama,
+                'nama' => $namaLevel,
             ]);
         }
     }

@@ -36,9 +36,9 @@ class BagianSeeder extends Seeder
             'Public Relations',
         ];
 
-        foreach ($data as $nama) {
+        foreach ($data as $namaBagian) {
             Bagian::firstOrCreate([
-                'nama' => $nama,
+                'nama' => $namaBagian,
             ]);
         }
     }

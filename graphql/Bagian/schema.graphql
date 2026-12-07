@@ -6,6 +6,7 @@ type Bagian {
 
     user_profile: [UserProfile!]! @hasMany(relation: "userProfiles")
     aktivitas: [Aktivitas!]! @hasMany
+    keterangan: [Keterangan!]! @hasMany
 }
 
 input CreateBagianInput {

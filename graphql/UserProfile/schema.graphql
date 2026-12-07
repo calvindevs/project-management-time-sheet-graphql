@@ -5,9 +5,9 @@ type UserProfile {
     nrp: String!
     alamat: String
     foto: String
-    bagian_id: Int
-    level_id: Int
-    status_id: Int
+    bagian_id: ID
+    level_id: ID
+    status_id: ID
     created_at: DateTime
     updated_at: DateTime
     deleted_at: DateTime
@@ -18,6 +18,8 @@ type UserProfile {
     status: Status @belongsTo
     proyek_user: [ProyekUser!]! @hasMany(relation: "proyekUser")
     lembur: [Lembur!]! @hasMany
+    jam_kerja: [JamKerja!]! @hasMany(relation: "jamKerja")
+    jam_per_tanggal: [JamPerTanggal!]! @hasMany(relation: "jamPerTanggal")
 }
 
 input CreateUserProfileInput {
@@ -26,9 +28,9 @@ input CreateUserProfileInput {
     nrp: String!
     alamat: String
     foto: String
-    bagian_id: Int
-    level_id: Int
-    status_id: Int
+    bagian_id: ID
+    level_id: ID
+    status_id: ID
 }
 
 input UpdateUserProfileInput {
@@ -36,9 +38,9 @@ input UpdateUserProfileInput {
     nrp: String
     alamat: String
     foto: String
-    bagian_id: Int
-    level_id: Int
-    status_id: Int
+    bagian_id: ID
+    level_id: ID
+    status_id: ID
 }
 
 extend type Query {

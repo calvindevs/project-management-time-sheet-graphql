@@ -23,7 +23,15 @@ class DatabaseSeeder extends Seeder
             UserProfileSeeder::class,
             ProyekSeeder::class,
             ModeJamKerjaSeeder::class,
-            StatusJamKerjaSeeder::class
+            StatusJamKerjaSeeder::class,
+            JenisPesanSeeder::class,
+            AktivitasSeeder::class,
+            ProyekUserSeeder::class,
+            LemburSeeder::class,
+            JamKerjaSeeder::class,
+            KeteranganSeeder::class,
+            JamPerTanggalSeeder::class,
+            PesanSeeder::class
         ]);
     }
 }

@@ -3,6 +3,8 @@
 namespace App\Models\UserProfile;
 
 use App\Models\Bagian\Bagian;
+use App\Models\JamKerja\JamKerja;
+use App\Models\JamPerTanggal\JamPerTanggal;
 use App\Models\Lembur\Lembur;
 use App\Models\Level\Level;
 use App\Models\ProyekUser\ProyekUser;
@@ -54,4 +56,10 @@ class UserProfile extends Model
     public function lembur(){
         return $this->hasMany(Lembur::class);
     }
+
+    public function jamKerja(){
+        return $this->hasMany(JamKerja::class);
+    }
+
+    public function jamPerTanggal() { return $this->hasMany(JamPerTanggal::class); }
 }

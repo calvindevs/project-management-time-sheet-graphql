@@ -1,0 +1,51 @@
+type Pesan {
+    id: ID!
+    jenis_pesan_id: ID
+    pengirim: String!
+    penerima: String!
+    isi: String!
+    tanggal_pesan: DateTime!
+    created_at: DateTime
+    updated_at: DateTime
+    deleted_at: DateTime
+
+    jenis_pesan: JenisPesan @belongsTo(relation: "jenisPesan")
+}
+
+input CreatePesanInput {
+    jenis_pesan_id: ID
+    pengirim: String!
+    penerima: String!
+    isi: String!
+    tanggal_pesan: DateTime!
+}
+
+input UpdatePesanInput {
+    jenis_pesan_id: ID
+    pengirim: String
+    penerima: String
+    isi: String
+    tanggal_pesan: DateTime
+}
+
+extend type Query {
+    allPesan: [Pesan!]! @all(model: "App\\Models\\Pesan\\Pesan")
+
+    pesan(id: ID! @eq(key: "id")): Pesan
+        @find(model: "App\\Models\\Pesan\\Pesan")
+}
+
+extend type Mutation {
+    createPesan(input: CreatePesanInput! @spread): Pesan
+        @create(model: "App\\Models\\Pesan\\Pesan")
+    updatePesan(
+        id: ID! @eq(key: "id")
+        input: UpdatePesanInput! @spread
+    ): Pesan @update(model: "App\\Models\\Pesan\\Pesan")
+    deletePesan(id: ID! @eq(key: "id")): Pesan
+        @delete(model: "App\\Models\\Pesan\\Pesan")
+    restorePesan(id: ID!): Pesan
+        @field(resolver: "App\\GraphQL\\Pesan\\Mutations\\PesanMutation@restore")
+    forceDeletePesan(id: ID!): Pesan
+        @field(resolver: "App\\GraphQL\\Pesan\\Mutations\\PesanMutation@forceDelete")
+}

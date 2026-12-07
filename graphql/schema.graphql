@@ -16,3 +16,7 @@ scalar DateTime
 #import ./ProyekUser/schema.graphql
 #import ./Aktivitas/schema.graphql
 #import ./Lembur/schema.graphql
+#import ./JamKerja/schema.graphql
+#import ./Keterangan/schema.graphql
+#import ./JamPerTanggal/schema.graphql
+#import ./Pesan/schema.graphql

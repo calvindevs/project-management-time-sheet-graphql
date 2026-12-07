@@ -20,9 +20,9 @@ class StatusSeeder extends Seeder
            'Selesai'
         ];
 
-        foreach ($data as $nama) {
+        foreach ($data as $namaStatus) {
             Status::firstOrCreate([
-                'nama' => $nama,
+                'nama' => $namaStatus,
             ]);
         }
     }
