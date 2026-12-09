@@ -35,6 +35,10 @@ class AuthController extends Controller
         return view('dashboard.index');
     }
 
+    public function bagian(){
+        return view('bagian.index');
+    }
+
     public function logout(Request $request){
         Auth::logout();
         $request->session()->invalidate();
