@@ -24,6 +24,15 @@ extend type Query {
 
     levelByNama(nama: String! @where(operator: "like", key: "nama")): [Level!]!
         @all(model: "App\\Models\\Level\\Level")
+
+    allLevelArsip: [Level!]!
+        @field(resolver: "App\\GraphQL\\Level\\Queries\\LevelQuery@allArsip")
+    levelArsip(id: ID!): Level
+        @field(resolver: "App\\GraphQL\\Level\\Queries\\LevelQuery@findArsip")
+    levelArsipByNama(nama: String!): [Level!]!
+        @field(
+            resolver: "App\\GraphQL\\Level\\Queries\\LevelQuery@searchArsipByNama"
+        )
 }
 
 extend type Mutation {

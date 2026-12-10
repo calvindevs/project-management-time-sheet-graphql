@@ -20,6 +20,7 @@
             @yield('content')
         </main>
     </div>
+    <script src="{{ asset('js/helper.js') }}"></script>
     @stack('scripts')
 </body>
 

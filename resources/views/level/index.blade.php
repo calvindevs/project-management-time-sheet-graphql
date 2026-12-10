@@ -1,19 +1,33 @@
 @extends('main')
 @section('title', 'Level')
 @section('content')
+
+    {{-- masi template bagian harus diperbaiki jadi level --}}
     <div class="bg-white p-4 rounded shadow w-full">
         <h2 class="text-2xl font-bold mb-4">Data Level</h2>
 
+        {{-- search input dan add button --}}
         <div class="flex justify-between mb-4">
-            <input type="text" id="search" placeholder="Cari Id atau Nama..." class="border p-2 w-96 rounded-lg"
+            <input type="text" id="searchLevel" placeholder="Cari Id atau Nama..." class="border p-2 w-96 rounded-lg"
                 oninput="searchLevel()">
-            <button onclick="openAddModal()"
+            <button onclick="openAddLevelModal()"
                 class="bg-blue-600 text-white border border-2 px-4 py-3 rounded-xl font-semibold">
                 + Add Level
             </button>
         </div>
 
-        <div class="overflow-hidden rounded-lg border border-black">
+        {{-- tab aktif dan arsip --}}
+        <div class="mb-4">
+            <button onclick="showTab('aktif')" id="tabAktif"
+                class="px-4 py-2 bg-blue-600 text-white text-sm rounded-t">Data
+                Aktif</button>
+            <button onclick="showTab('arsip')" id="tabArsip"
+                class="px-4 py-2 bg-slate-600 text-white text-sm rounded-t">Data
+                Arsip</button>
+        </div>
+
+        {{-- table --}}
+        <div class="overflow-hidden rounded-lg border border-black" id="tableAktif">
             <table class="w-full border-separate border-spacing-0">
                 <thead class="bg-gray-200">
                     <tr>
@@ -27,5 +41,49 @@
                 <tbody id="dataLevel"></tbody>
             </table>
         </div>
+
+        <div class="overflow-hidden rounded-lg border border-black hidden" id="tableArsip">
+            <table class="w-full border-separate border-spacing-0">
+                <thead class="bg-gray-200">
+                    <tr>
+                        <th class="border border-black p-2">#</th>
+                        <th class="border border-black p-2">Nama</th>
+                        <th class="border border-black p-2">Deleted At</th>
+                        <th class="border border-black p-2">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="dataLevelArsip"></tbody>
+            </table>
+        </div>
     </div>
 @endsection
+
+@include('components.level.level-create-modal')
+@include('components.level.level-edit-modal')
+
+@push('scripts')
+    <script src="{{ asset('js/level/level.js') }}"></script>
+    <script src="{{ asset('js/level/level-create.js') }}"></script>
+    <script src="{{ asset('js/level/level-edit.js') }}"></script>
+@endpush
+
+<script>
+    function showTab(tab) {
+        const tabAktif = document.getElementById("tabAktif");
+        const tabArsip = document.getElementById("tabArsip");
+        const tableAktif = document.getElementById("tableAktif")
+        const tableArsip = document.getElementById("tableArsip")
+
+        if (tab === 'aktif') {
+            tabAktif.classList.replace('bg-slate-600', 'bg-blue-600');
+            tabArsip.classList.replace('bg-blue-600', 'bg-slate-600');
+            tableAktif.classList.remove('hidden');
+            tableArsip.classList.add('hidden');
+        } else {
+            tabArsip.classList.replace('bg-slate-600', 'bg-blue-600');
+            tabAktif.classList.replace('bg-blue-600', 'bg-slate-600');
+            tableArsip.classList.remove('hidden');
+            tableAktif.classList.add('hidden');
+        }
+    }
+</script>
