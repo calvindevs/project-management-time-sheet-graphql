@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('pesan', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('parent_id')->nullable()->constrained('pesan')->nullOnDelete();
             $table->foreignId("jenis_pesan_id")->nullable()->constrained('jenis_pesan')->cascadeOnUpdate()->nullOnDelete();
             $table->string('pengirim', 100);
             $table->string('penerima', 100);

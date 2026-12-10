@@ -10,6 +10,8 @@ type Pesan {
     deleted_at: DateTime
 
     jenis_pesan: JenisPesan @belongsTo(relation: "jenisPesan")
+    induk: Pesan @belongsTo
+    balasan: [Pesan!]! @hasMany
 }
 
 input CreatePesanInput {
@@ -45,7 +47,11 @@ extend type Mutation {
     deletePesan(id: ID! @eq(key: "id")): Pesan
         @delete(model: "App\\Models\\Pesan\\Pesan")
     restorePesan(id: ID!): Pesan
-        @field(resolver: "App\\GraphQL\\Pesan\\Mutations\\PesanMutation@restore")
+        @field(
+            resolver: "App\\GraphQL\\Pesan\\Mutations\\PesanMutation@restore"
+        )
     forceDeletePesan(id: ID!): Pesan
-        @field(resolver: "App\\GraphQL\\Pesan\\Mutations\\PesanMutation@forceDelete")
+        @field(
+            resolver: "App\\GraphQL\\Pesan\\Mutations\\PesanMutation@forceDelete"
+        )
 }

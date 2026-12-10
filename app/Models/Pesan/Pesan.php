@@ -31,4 +31,14 @@ class Pesan extends Model
     {
         return $this->belongsTo(JenisPesan::class, 'jenis_pesan_id');
     }
+
+    public function induk()
+    {
+        return $this->belongsTo(Pesan::class, 'parent_id');
+    }
+
+    public function balasan()
+    {
+        return $this->hasMany(Pesan::class, 'parent_id');
+    }
 }
