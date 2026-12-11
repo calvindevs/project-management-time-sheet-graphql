@@ -1,92 +1,99 @@
-document.addEventListener("DOMContentLoaded", () => loadData());
+let currentPage = 1;
+document.addEventListener("DOMContentLoaded", () => loadDataPaginate());
 
-async function loadData(queryType = "all") {
-    let query;
-    const searchValue = document.getElementById("search").value.trim();
+async function loadDataPaginate(page = 1) {
+    currentPage = page;
+    const perPage = document.getElementById("perPage")?.value || 10;
+    const searchValue = document.getElementById("search")?.value.trim() || "";
 
-    if (queryType === "search" && searchValue) {
-        if (!isNaN(searchValue)) {
-            query = `
-                query {
-                    bagian(id: ${searchValue}){
-                        id
-                        nama    
-                        created_at
-                        updated_at
-                    }
-                }
-            `;
-        } else {
-            query = `
-                query {
-                    bagianByNama(nama: "%${searchValue}%"){
-                        id
-                        nama
-                        created_at
-                        updated_at
-                    }
-                }
-            `;
-        }
-    } else {
-        query = `
-            query {
-                allBagian {
+    const query = `
+        query($first: Int, $page: Int, $search: String) {
+            allBagianPaginate(first: $first, page: $page, search: $search) {
+                data {
                     id
                     nama
                     created_at
                     updated_at
                 }
+
+                paginatorInfo {
+                    currentPage
+                    lastPage
+                    total
+                    hasMorePage
+                }
             }
-        `;
-    }
+        }
+    `;
+
+    const variables = {
+        first: parseInt(perPage),
+        page,
+        search: searchValue,
+    };
 
     const res = await fetch("/graphql", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query }),
+        headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+        },
+        body: JSON.stringify({ query, variables }),
     });
 
     const data = await res.json();
+
     const tbody = document.getElementById("dataBagian");
     tbody.innerHTML = "";
 
-    let items = [];
-    if (data.data.allBagian) items = data.data.allBagian;
-    if (data.data.bagianByNama) items = data.data.bagianByNama;
-    if (data.data.bagian) items = data.data.bagian;
+    const result = data.data.allBagianPaginate;
+    const items = result.data;
+    const pageInfo = result.paginatorInfo;
 
-    if (items.length === 0) {
-        tbody.innerHTML = `<tr>
-            <td colspan="5" class="text-center p-2">
-                Data Tidak Ditemukan
-            </td>
-        </tr>`;
+    if (!items || items.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan=5 class="border-b border-black p-3 text-center text-gray-500">
+                    Tidak Ada Data
+                </td>
+            </tr>
+        `;
+        document.getElementById("pageInfo").innerText = "Tidak Ada Data";
         return;
     }
 
     items.forEach((item, index) => {
-        if (!item) return;
-
         tbody.innerHTML += `
-            <tr class="text-slate-700">
+            <tr>
                 <td class="border p-2">${index + 1}</td>
                 <td class="border p-2">${item.nama}</td>
                 <td class="border p-2">${item.created_at}</td>
                 <td class="border p-2">${item.updated_at}</td>
-                <td class="border p-2">
-                    <div class="flex items-center justify-center gap-2 text-sm">
-                        <button onclick="openEditModal(${item.id}, '${item.nama}')" class="bg-yellow-500 text-slate-200 font-semibold px-3 py-1 rounded">Edit</button>
-                        <button onclick="hapusBagian(${item.id})" class="bg-red-500 text-slate-200 font-semibold px-3 py-1 rounded">Hapus</button>
-                    </div>
+                <td class="border p-2 flex items-center justify-center gap-2 text-sm">
+                    <button onclick="openEditModal(${item.id}, '${item.nama}')" class="bg-yellow-500 text-white px-2 py-1 rounded">Edit</button>
+                    <button onclick="hapusBagian(${item.id})" class="bg-red-500 text-white px-2 py-1 rounded">Hapus </button>
                 </td>
             </tr>
         `;
     });
+
+    document.getElementById("pageInfo").innerText =
+        `Halaman ${pageInfo.currentPage} dari ${pageInfo.lastPage} (Total: ${pageInfo.total})`;
+
+    document.getElementById("prevBtn").disabled = pageInfo.currentPage <= 1;
+    document.getElementById("nextBtn").disabled = !pageInfo.hasMorePage;
 }
 
 function searchBagian() {
-    loadData("search");
+    loadDataPaginate(1);
+}
+
+function prevPage() {
+    if (currentPage > 1) loadDataPaginate(currentPage - 1);
+}
+
+function nextPage() {
+    loadDataPaginate(currentPage + 1);
 }
 
 async function hapusBagian(id) {
@@ -104,5 +111,5 @@ async function hapusBagian(id) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ query: mutation }),
     });
-    loadData();
+    loadDataPaginate(currentPage);
 }

@@ -12,6 +12,25 @@
                 + Add Bagian
             </button>
         </div>
+        <div class="flex justify-between items-center mt-4 mb-4">
+            <div id="pageInfo" class="text-sm text-gray-600"></div>
+
+            <div class="flex items-center gap-4">
+                <select id="perPage" class="border p-2 rounded" onchange="loadDataPaginate(1)">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                </select>
+
+                <div class="flex gap-2">
+                    <button id="prevBtn" onclick="prevPage()"
+                        class="bg-gray-400 px-3 py-2 cursor-pointer rounded disabled:opacity-50 disabled:cursor-not-allowed">Back</button>
+                    <button id="nextBtn" onclick="nextPage()"
+                        class="bg-gray-400 px-3 py-2 cursor-pointer rounded disabled:opacity-50 disabled:cursor-not-allowed">Next</button>
+                </div>
+            </div>
+        </div>
 
         <div class="overflow-hidden rounded-lg border border-black">
             <table class="w-full border-separate border-spacing-0">

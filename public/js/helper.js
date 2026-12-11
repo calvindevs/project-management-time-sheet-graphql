@@ -27,7 +27,7 @@ function closeModal(idModal, listIdReset = []) {
     const modal = document.getElementById(idModal);
     if (!modal) return;
 
-    modal.classList.add("hidden");
+    modal.classList.add("hidden"); 
     modal.classList.remove("flex");
 
     // buat ngerbersihin cache ketika modal ditutup

@@ -9,6 +9,19 @@ type Bagian {
     keterangan: [Keterangan!]! @hasMany
 }
 
+type PageInfo {
+    hasMorePage: Boolean!
+    currentPage: Int!
+    perPage: Int!
+    lastPage: Int!
+    total: Int!
+}
+
+type BagianPaginator {
+    data: [Bagian!]!
+    paginatorInfo: PageInfo!
+}
+
 input CreateBagianInput {
     nama: String!
 }
@@ -20,18 +33,21 @@ input UpdateBagianInput {
 extend type Query {
     allBagian: [Bagian!]! @all(model: "App\\Models\\Bagian\\Bagian")
 
+    allBagianPaginate(search: String, first: Int, page: Int): BagianPaginator
+        @field(resolver: "App\\GraphQL\\Bagian\\Queries\\BagianQuery@all")
+
     bagian(id: ID! @eq(key: "id")): Bagian
         @find(model: "App\\Models\\Bagian\\Bagian")
 
     bagianByNama(
         nama: String! @where(operator: "like", key: "nama")
-    ): [Bagian!]!   @all(model: "App\\Models\\Bagian\\Bagian")
+    ): [Bagian!]! @all(model: "App\\Models\\Bagian\\Bagian")
 }
 
 extend type Mutation {
     createBagian(input: CreateBagianInput! @spread): Bagian
         @create(model: "App\\Models\\Bagian\\Bagian")
-    updateBagian(id: ID! input: UpdateBagianInput! @spread): Bagian
+    updateBagian(id: ID!, input: UpdateBagianInput! @spread): Bagian
         @update(model: "App\\Models\\Bagian\\Bagian")
     deleteBagian(id: ID! @eq(key: "id")): Bagian
         @delete(model: "App\\Models\\Bagian\\Bagian")
