@@ -32,12 +32,15 @@ extend type Query {
 
     allLevelArsip: [Level!]!
         @field(resolver: "App\\GraphQL\\Level\\Queries\\LevelQuery@allArsip")
+
     levelArsip(id: ID!): Level
         @field(resolver: "App\\GraphQL\\Level\\Queries\\LevelQuery@findArsip")
+
     levelArsipByNama(nama: String!): [Level!]!
         @field(
             resolver: "App\\GraphQL\\Level\\Queries\\LevelQuery@searchArsipByNama"
         )
+        
     allLevelPaginate(search: String, first: Int, page: Int): LevelPaginator
         @field(resolver: "App\\GraphQL\\Level\\Queries\\LevelQuery@allPaginate")
 }

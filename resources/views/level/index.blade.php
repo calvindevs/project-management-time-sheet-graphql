@@ -2,7 +2,6 @@
 @section('title', 'Level')
 @section('content')
 
-    {{-- masi template bagian harus diperbaiki jadi level --}}
     <div class="bg-white p-4 rounded shadow w-full">
         <h2 class="text-2xl font-bold mb-4">Data Level</h2>
 
