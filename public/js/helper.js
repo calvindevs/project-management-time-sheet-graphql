@@ -1,11 +1,15 @@
 // function untuk mengirim request ke backend
-async function fetchGraphQL(query) {
+async function fetchGraphQL(query, variables = {}) {
     const res = await fetch("/graphql", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query }),
+        body: JSON.stringify({ query, variables }),
     });
     const hasil = await res.json();
+    if (!res.ok || hasil.errors?.length) {
+        const message = hasil.errors?.map((error) => error.message).join("\n");
+        throw new Error(message || `Request gagal (${res.status})`);
+    }
     return hasil.data;
 }
 
@@ -27,7 +31,7 @@ function closeModal(idModal, listIdReset = []) {
     const modal = document.getElementById(idModal);
     if (!modal) return;
 
-    modal.classList.add("hidden"); 
+    modal.classList.add("hidden");
     modal.classList.remove("flex");
 
     // buat ngerbersihin cache ketika modal ditutup
@@ -108,4 +112,19 @@ async function cariData(
     }
 
     fungsiRender(items);
+}
+
+// function untuk mengubah format tanggal angka 
+function formatTanggal(dateString) {
+    if (!dateString) return "-";
+    
+    const date = new Date(dateString);
+    // Cek jika tanggal tidak valid
+    if (isNaN(date.getTime())) return dateString; 
+
+    return date.toLocaleDateString('id-ID', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+    });
 }

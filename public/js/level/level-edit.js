@@ -1,6 +1,6 @@
 function openEditLevelModal(id, nama) {
-    document.getElementById('editId').value = id;
-    document.getElementById('editLevelNama').value = nama;
+    document.getElementById("editId").value = id;
+    document.getElementById("editLevelNama").value = nama;
     openModal("modalEdit", "editLevelNama");
 }
 
@@ -26,5 +26,5 @@ async function updateLevel(event) {
     await fetchGraphQL(mutation);
 
     closeEditLevelModal();
-    loadLevelData();
+    loadLevelDataPaginate(currentPage);
 }

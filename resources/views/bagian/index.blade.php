@@ -12,6 +12,21 @@
                 + Add Bagian
             </button>
         </div>
+
+        <div class="overflow-hidden rounded-lg border border-black">
+            <table class="w-full border-separate border-spacing-0">
+                <thead class="bg-gray-200">
+                    <tr>
+                        <th class="border border-black p-2">#</th>
+                        <th class="border border-black p-2">Nama</th>
+                        <th class="border border-black p-2">Created At</th>
+                        <th class="border border-black p-2">Updated At</th>
+                        <th class="border border-black p-2">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="dataBagian"></tbody>
+            </table>
+        </div>
         <div class="flex justify-between items-center mt-4 mb-4">
             <div id="pageInfo" class="text-sm text-gray-600"></div>
 
@@ -32,20 +47,6 @@
             </div>
         </div>
 
-        <div class="overflow-hidden rounded-lg border border-black">
-            <table class="w-full border-separate border-spacing-0">
-                <thead class="bg-gray-200">
-                    <tr>
-                        <th class="border border-black p-2">#</th>
-                        <th class="border border-black p-2">Nama</th>
-                        <th class="border border-black p-2">Created At</th>
-                        <th class="border border-black p-2">Updated At</th>
-                        <th class="border border-black p-2">Aksi</th>
-                    </tr>
-                </thead>
-                <tbody id="dataBagian"></tbody>
-            </table>
-        </div>
     </div>
 @endsection
 

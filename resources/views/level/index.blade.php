@@ -33,8 +33,8 @@
                     <tr>
                         <th class="border border-black p-2">#</th>
                         <th class="border border-black p-2">Nama</th>
-                        <th class="border border-black p-2">Created At</th>
-                        <th class="border border-black p-2">Updated At</th>
+                        <th class="border border-black p-2">Dibuat</th>
+                        <th class="border border-black p-2">Diupdate</th>
                         <th class="border border-black p-2">Aksi</th>
                     </tr>
                 </thead>
@@ -54,6 +54,26 @@
                 </thead>
                 <tbody id="dataLevelArsip"></tbody>
             </table>
+        </div>
+
+        <div class="flex justify-between items-center mt-4 mb-4">
+            <div id="pageInfo" class="text-sm text-gray-600"></div>
+
+            <div class="flex items-center gap-4">
+                <select id="perPage" class="border p-2 rounded" onchange="loadLevelDataPaginate(1, event)">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                </select>
+
+                <div class="flex gap-2">
+                    <button id="prevBtn" onclick="prevPage()"
+                        class="bg-gray-400 px-3 py-2 cursor-pointer rounded disabled:opacity-50 disabled:cursor-not-allowed">Back</button>
+                    <button id="nextBtn" onclick="nextPage()"
+                        class="bg-gray-400 px-3 py-2 cursor-pointer rounded disabled:opacity-50 disabled:cursor-not-allowed">Next</button>
+                </div>
+            </div>
         </div>
     </div>
 @endsection

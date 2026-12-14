@@ -27,5 +27,5 @@ async function createLevel(event) {
     await fetchGraphQL(mutation);
 
     closeAddLevelModal();
-    loadLevelData();
+    loadLevelDataPaginate(currentPage);
 }

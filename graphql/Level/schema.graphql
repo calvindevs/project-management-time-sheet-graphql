@@ -8,6 +8,11 @@ type Level {
     user_profile: [UserProfile!]! @hasMany(relation: "userProfiles")
 }
 
+type LevelPaginator {
+    data: [Level!]!
+    paginatorInfo: PageInfo
+}
+
 input CreateLevelInput {
     nama: String!
 }
@@ -33,6 +38,8 @@ extend type Query {
         @field(
             resolver: "App\\GraphQL\\Level\\Queries\\LevelQuery@searchArsipByNama"
         )
+    allLevelPaginate(search: String, first: Int, page: Int): LevelPaginator
+        @field(resolver: "App\\GraphQL\\Level\\Queries\\LevelQuery@allPaginate")
 }
 
 extend type Mutation {

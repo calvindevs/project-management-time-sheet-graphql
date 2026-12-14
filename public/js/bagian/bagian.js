@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => loadDataPaginate());
 
 async function loadDataPaginate(page = 1) {
     currentPage = page;
-    const perPage = document.getElementById("perPage")?.value || 10;
+    const perPage = Number(document.getElementById("perPage")?.value || 10);
     const searchValue = document.getElementById("search")?.value.trim() || "";
 
     const query = `
@@ -32,21 +32,12 @@ async function loadDataPaginate(page = 1) {
         search: searchValue,
     };
 
-    const res = await fetch("/graphql", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-        },
-        body: JSON.stringify({ query, variables }),
-    });
-
-    const data = await res.json();
+    const data = await fetchGraphQL(query, variables);
 
     const tbody = document.getElementById("dataBagian");
     tbody.innerHTML = "";
 
-    const result = data.data.allBagianPaginate;
+    const result = data?.allBagianPaginate;
     const items = result.data;
     const pageInfo = result.paginatorInfo;
 
@@ -106,10 +97,6 @@ async function hapusBagian(id) {
         }
     `;
 
-    await fetch("/graphql", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query: mutation }),
-    });
+    await fetchGraphQL(mutation);
     loadDataPaginate(currentPage);
 }
