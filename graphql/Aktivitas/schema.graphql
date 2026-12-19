@@ -5,9 +5,15 @@ type Aktivitas {
     nama: String!
     created_at: DateTime
     updated_at: DateTime
+    deleted_at: DateTime
 
     bagian: Bagian @belongsTo
     jam_kerja: [JamKerja!]! @hasMany(relation: "jamKerja")
+}
+
+type AktivitasPaginator {
+    data: [Aktivitas!]!
+    paginatorInfo: PageInfo
 }
 
 input CreateAktivitasInput {
@@ -31,6 +37,34 @@ extend type Query {
     AktivitasByNama(
         nama: String! @where(operator: "like", key: "nama")
     ): [Aktivitas!]! @all(model: "App\\Models\\Aktivitas\\Aktivitas")
+
+    allAktivitasArsip: [Aktivitas!]!
+        @field(
+            resolver: "App\\GraphQL\\Aktivitas\\Queries\\AktivitasQuery@allArsip"
+        )
+
+    aktivitasArsip(id: ID!): Aktivitas
+        @field(
+            resolver: "App\\GraphQL\\Aktivitas\\Queries\\AktivitasQuery@findArsip"
+        )
+
+    aktivitasArsipByNama(nama: String!): [Aktivitas!]!
+        @field(
+            resolver: "App\\GraphQL\\Aktivitas\\Queries\\AktivitasQuery@searchArsipByNama"
+        )
+
+    allAktivitasPaginate(
+        search: String
+        first: Int
+        page: Int
+    ): AktivitasPaginator
+        @field(
+            resolver: "App\\GraphQL\\Aktivitas\\Queries\\AktivitasQuery@allPaginate"
+        )
+    generateNoWbs(bagian_id: ID!): String!
+        @field(
+            resolver: "App\\GraphQL\\Aktivitas\\Queries\\AktivitasQuery@generateNoWbs"
+        )
 }
 
 extend type Mutation {
@@ -40,4 +74,12 @@ extend type Mutation {
         @update(model: "App\\Models\\Aktivitas\\Aktivitas")
     deleteAktivitas(id: ID! @eq(key: "id")): Aktivitas
         @delete(model: "App\\Models\\Aktivitas\\Aktivitas")
+    restoreAktivitas(id: ID!): Aktivitas
+        @field(
+            resolver: "App\\GraphQL\\Aktivitas\\Mutations\\AktivitasMutation@restore"
+        )
+    forceDeleteAktivitas(id: ID!): Aktivitas
+        @field(
+            resolver: "App\\GraphQL\\Aktivitas\\Mutations\\AktivitasMutation@forceDelete"
+        )
 }
