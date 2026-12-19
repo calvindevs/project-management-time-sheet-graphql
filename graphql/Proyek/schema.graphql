@@ -15,6 +15,11 @@ type Proyek {
     jam_per_tanggal: [JamPerTanggal!]! @hasMany(relation: "jamPerTanggal")
 }
 
+type ProyekPaginator {
+    data: [Proyek!]!
+    paginatorInfo: PageInfo
+}
+
 input CreateProyekInput {
     kode: String!
     nama: String!
@@ -32,8 +37,33 @@ input UpdateProyekInput {
 extend type Query {
     allProyek: [Proyek!]! @all(model: "App\\Models\\Proyek\\Proyek")
 
-    getProyek(search: String): [Proyek!]!
-        @field(resolver: "App\\GraphQL\\Proyek\\Queries\\ProyekQuery@getProyek")
+    proyek(id: ID! @eq(key: "id")): Proyek
+        @find(model: "App\\Models\\Proyek\\Proyek")
+
+    proyekByNama(
+        nama: String! @where(operator: "like", key: "nama")
+    ): [Proyek!]! @all(model: "App\\Models\\Proyek\\Proyek")
+
+    allProyekArsip: [Proyek!]!
+        @field(resolver: "App\\GraphQL\\Proyek\\Queries\\ProyekQuery@allArsip")
+
+    proyekArsip(id: ID!): Proyek
+        @field(resolver: "App\\GraphQL\\Proyek\\Queries\\ProyekQuery@findArsip")
+
+    proyekArsipByNama(nama: String!): [Proyek!]!
+        @field(
+            resolver: "App\\GraphQL\\Proyek\\Queries\\ProyekQuery@searchArsipByNama"
+        )
+
+    allProyekPaginate(search: String, first: Int, page: Int): ProyekPaginator
+        @field(
+            resolver: "App\\GraphQL\\Proyek\\Queries\\ProyekQuery@allPaginate"
+        )
+
+    generateKodeProyek: String!
+        @field(
+            resolver: "App\\GraphQL\\Proyek\\Queries\\ProyekQuery@generateKodeProyek"
+        )
 }
 
 extend type Mutation {
