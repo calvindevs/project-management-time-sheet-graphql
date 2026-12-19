@@ -8,6 +8,11 @@ type ModeJamKerja {
     jam_kerja: [JamKerja!]! @hasMany(relation: "jamKerja")
 }
 
+type ModeJamKerjaPaginator {
+    data: [ModeJamKerja!]!
+    paginatorInfo: PageInfo
+}
+
 input CreateModeJamKerjaInput {
     nama: String!
 }
@@ -17,21 +22,54 @@ input UpdateModeJamKerjaInput {
 }
 
 extend type Query {
-    allModeJamKerja: [ModeJamKerja!]! @all(model: "App\\Models\\ModeJamKerja\\ModeJamKerja")
+    allModeJamKerja: [ModeJamKerja!]!
+        @all(model: "App\\Models\\ModeJamKerja\\ModeJamKerja")
 
-    getModeJamKerja(search: String): [ModeJamKerja!]!
-        @field(resolver: "App\\GraphQL\\ModeJamKerja\\Queries\\ModeJamKerjaQuery@getModeJamKerja")
+    modeJamKerja(id: ID! @eq(key: "id")): ModeJamKerja
+        @find(model: "App\\Models\\ModeJamKerja\\ModeJamKerja")
+
+    modeJamKerjaByNama(
+        nama: String! @where(operator: "like", key: "nama")
+    ): [ModeJamKerja!]! @all(model: "App\\Models\\ModeJamKerja\\ModeJamKerja")
+
+    allModeJamKerjaArsip: [ModeJamKerja!]!
+        @field(
+            resolver: "App\\GraphQL\\ModeJamKerja\\Queries\\ModeJamKerjaQuery@allArsip"
+        )
+
+    modeJamKerjaArsip(id: ID!): ModeJamKerja
+        @field(
+            resolver: "App\\GraphQL\\ModeJamKerja\\Queries\\ModeJamKerjaQuery@findArsip"
+        )
+
+    modeJamKerjaArsipByNama(nama: String!): [ModeJamKerja!]!
+        @field(
+            resolver: "App\\GraphQL\\ModeJamKerja\\Queries\\ModeJamKerjaQuery@searchArsipByNama"
+        )
+
+    allModeJamKerjaPaginate(
+        search: String
+        first: Int
+        page: Int
+    ): ModeJamKerjaPaginator
+        @field(
+            resolver: "App\\GraphQL\\ModeJamKerja\\Queries\\ModeJamKerjaQuery@allPaginate"
+        )
 }
 
 extend type Mutation {
     createModeJamKerja(input: CreateModeJamKerjaInput! @spread): ModeJamKerja
         @create(model: "App\\Models\\ModeJamKerja\\ModeJamKerja")
-    updateModeJamKerja(id: ID! @eq(key: "id"), input: UpdateModeJamKerjaInput! @spread): ModeJamKerja
-        @update(model: "App\\Models\\ModeJamKerja\\ModeJamKerja")
+    updateModeJamKerja(
+        id: ID! @eq(key: "id")
+        input: UpdateModeJamKerjaInput! @spread
+    ): ModeJamKerja @update(model: "App\\Models\\ModeJamKerja\\ModeJamKerja")
     deleteModeJamKerja(id: ID! @eq(key: "id")): ModeJamKerja
         @delete(model: "App\\Models\\ModeJamKerja\\ModeJamKerja")
     restoreModeJamKerja(id: ID!): ModeJamKerja
-        @field(resolver: "App\\GraphQL\\ModeJamKerja\\Mutations\\ModeJamKerjaMutation@restore")
+        @field(
+            resolver: "App\\GraphQL\\ModeJamKerja\\Mutations\\ModeJamKerjaMutation@restore"
+        )
     forceDeleteModeJamKerja(id: ID!): ModeJamKerja
         @field(
             resolver: "App\\GraphQL\\ModeJamKerja\\Mutations\\ModeJamKerjaMutation@forceDelete"

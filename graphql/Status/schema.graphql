@@ -8,6 +8,11 @@ type Status {
     user_profile: [UserProfile!]! @hasMany(relation: "userProfiles")
 }
 
+type StatusPaginator {
+    data: [Status!]!
+    paginatorInfo: PageInfo
+}
+
 input CreateStatusInput {
     nama: String!
 }
@@ -22,8 +27,25 @@ extend type Query {
     status(id: ID! @eq(key: "id")): Status
         @find(model: "App\\Models\\Status\\Status")
 
-    statusByNama(nama: String! @where(operator: "like", key: "nama")): [Status!]!
-        @all(model: "App\\Models\\Status\\Status")
+    statusByNama(
+        nama: String! @where(operator: "like", key: "nama")
+    ): [Status!]! @all(model: "App\\Models\\Status\\Status")
+
+    allStatusArsip: [Status!]!
+        @field(resolver: "App\\GraphQL\\Status\\Queries\\StatusQuery@allArsip")
+
+    statusArsip(id: ID!): Status
+        @field(resolver: "App\\GraphQL\\Status\\Queries\\StatusQuery@findArsip")
+
+    statusArsipByNama(nama: String!): [Status!]!
+        @field(
+            resolver: "App\\GraphQL\\Status\\Queries\\StatusQuery@searchArsipByNama"
+        )
+
+    allStatusPaginate(search: String, first: Int, page: Int): StatusPaginator
+        @field(
+            resolver: "App\\GraphQL\\Status\\Queries\\StatusQuery@allPaginate"
+        )
 }
 
 extend type Mutation {
