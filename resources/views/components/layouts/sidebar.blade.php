@@ -5,36 +5,43 @@
         {{-- Dashboard --}}
         <li>
             <a href="/dashboard"
-                class="group flex items-center gap-3 rounded-lg px-3 py-2.5 transition {{ request()->is('dashboard*') ? 'bg-blue-700 font-semibold text-white shadow-sm' : 'text-blue-400 hover:text-white' }}">
+                class="group flex items-center gap-3 rounded-lg px-3 py-2.5 transition {{ request()->routeIs('dashboard.*') ? 'bg-blue-700 font-semibold text-white shadow-sm' : 'text-blue-400 hover:text-white' }}">
                 <span>Dashboard</span>
             </a>
         </li>
         {{-- Bagian --}}
         <li class="mb-2">
             <a href="{{ route('bagian.index') }}"
-                class="group flex items-center gap-3 rounded-lg px-3 py-2.5 transition {{ request()->is('bagian*') ? 'bg-blue-700 font-semibold text-white shadow-sm' : 'text-blue-400 hover:text-white' }}">
+                class="group flex items-center gap-3 rounded-lg px-3 py-2.5 transition {{ request()->routeIs('bagian.*') ? 'bg-blue-700 font-semibold text-white shadow-sm' : 'text-blue-400 hover:text-white' }}">
                 <span>Bagian</span>
             </a>
         </li>
         {{-- Level --}}
         <li class="mb-2">
             <a href="{{ route('level.index') }}"
-                class="group flex items-center gap-3 rounded-lg px-3 py-2.5 transition {{ request()->is('level*') ? 'bg-blue-700 font-semibold text-white shadow-sm' : 'text-blue-400 hover:text-white' }}">
+                class="group flex items-center gap-3 rounded-lg px-3 py-2.5 transition {{ request()->routeIs('level.*') ? 'bg-blue-700 font-semibold text-white shadow-sm' : 'text-blue-400 hover:text-white' }}">
                 <span>Level</span>
             </a>
         </li>
         {{-- Status --}}
         <li class="mb-2">
             <a href="{{ route('status.index') }}"
-                class="group flex items-center gap-3 rounded-lg px-3 py-2.5 transition {{ request()->is('status*') ? 'bg-blue-700 font-semibold text-white shadow-sm' : 'text-blue-400 hover:text-white' }}">
+                class="group flex items-center gap-3 rounded-lg px-3 py-2.5 transition {{ request()->routeIs('status.*') ? 'bg-blue-700 font-semibold text-white shadow-sm' : 'text-blue-400 hover:text-white' }}">
                 <span>Status</span>
             </a>
         </li>
-        {{-- Mode Jam Kerja --}}
+        {{-- Mode Jam Kerja --}} 
         <li class="mb-2">
             <a href="{{ route('mode-jam-kerja.index') }}"
-                class="group flex items-center gap-3 rounded-lg px-3 py-2.5 transition {{ request()->is('mode-jam-kerja*') ? 'bg-blue-700 font-semibold text-white shadow-sm' : 'text-blue-400 hover:text-white' }}">
+                class="group flex items-center gap-3 rounded-lg px-3 py-2.5 transition {{ request()->routeIs('mode-jam-kerja.*') ? 'bg-blue-700 font-semibold text-white shadow-sm' : 'text-blue-400 hover:text-white' }}">
                 <span>ModeJamKerja</span>
+            </a>
+        </li>
+         {{-- Status Jam Kerja --}}
+        <li class="mb-2">
+            <a href="{{ route('status-jam-kerja.index') }}"
+                class="group flex items-center gap-3 rounded-lg px-3 py-2.5 transition {{ request()->routeIs('status-jam-kerja.*') ? 'bg-blue-700 font-semibold text-white shadow-sm' : 'text-blue-400 hover:text-white' }}">
+                <span>StatusJamKerja</span>
             </a>
         </li>
     </ul>

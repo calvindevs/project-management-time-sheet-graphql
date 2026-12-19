@@ -8,6 +8,11 @@ type StatusJamKerja {
     jam_kerja: [JamKerja!]! @hasMany(relation: "jamKerja")
 }
 
+type StatusJamKerjaPaginator {
+    data: [StatusJamKerja!]!
+    paginatorInfo: PageInfo
+}
+
 input CreateStatusJamKerjaInput {
     nama: String!
 }
@@ -17,21 +22,58 @@ input UpdateStatusJamKerjaInput {
 }
 
 extend type Query {
-    allStatusJamKerja: [StatusJamKerja!]! @all(model: "App\\Models\\StatusJamKerja\\StatusJamKerja")
+    allStatusJamKerja: [StatusJamKerja!]!
+        @all(model: "App\\Models\\StatusJamKerja\\StatusJamKerja")
 
-    getStatusJamKerja(search: String): [StatusJamKerja!]!
-        @field(resolver: "App\\GraphQL\\StatusJamKerja\\Queries\\StatusJamKerjaQuery@getStatusJamKerja")
+    statusJamKerja(id: ID! @eq(key: "id")): StatusJamKerja
+        @find(model: "App\\Models\\StatusJamKerja\\StatusJamKerja")
+
+    statusJamKerjaByNama(
+        nama: String! @where(operator: "like", key: "nama")
+    ): [StatusJamKerja!]!
+        @all(model: "App\\Models\\StatusJamKerja\\StatusJamKerja")
+
+    allStatusJamKerjaArsip: [StatusJamKerja!]!
+        @field(
+            resolver: "App\\GraphQL\\StatusJamKerja\\Queries\\StatusJamKerjaQuery@allArsip"
+        )
+
+    statusJamKerjaArsip(id: ID!): StatusJamKerja
+        @field(
+            resolver: "App\\GraphQL\\StatusJamKerja\\Queries\\StatusJamKerjaQuery@findArsip"
+        )
+
+    statusJamKerjaArsipByNama(nama: String!): [StatusJamKerja!]!
+        @field(
+            resolver: "App\\GraphQL\\StatusJamKerja\\Queries\\StatusJamKerjaQuery@searchArsipByNama"
+        )
+
+    allStatusJamKerjaPaginate(
+        search: String
+        first: Int
+        page: Int
+    ): StatusJamKerjaPaginator
+        @field(
+            resolver: "App\\GraphQL\\StatusJamKerja\\Queries\\StatusJamKerjaQuery@allPaginate"
+        )
 }
 
 extend type Mutation {
-    createStatusJamKerja(input: CreateStatusJamKerjaInput! @spread): StatusJamKerja
+    createStatusJamKerja(
+        input: CreateStatusJamKerjaInput! @spread
+    ): StatusJamKerja
         @create(model: "App\\Models\\StatusJamKerja\\StatusJamKerja")
-    updateStatusJamKerja(id: ID! @eq(key: "id"), input: UpdateStatusJamKerjaInput! @spread): StatusJamKerja
+    updateStatusJamKerja(
+        id: ID! @eq(key: "id")
+        input: UpdateStatusJamKerjaInput! @spread
+    ): StatusJamKerja
         @update(model: "App\\Models\\StatusJamKerja\\StatusJamKerja")
     deleteStatusJamKerja(id: ID! @eq(key: "id")): StatusJamKerja
         @delete(model: "App\\Models\\StatusJamKerja\\StatusJamKerja")
     restoreStatusJamKerja(id: ID!): StatusJamKerja
-        @field(resolver: "App\\GraphQL\\StatusJamKerja\\Mutations\\StatusJamKerjaMutation@restore")
+        @field(
+            resolver: "App\\GraphQL\\StatusJamKerja\\Mutations\\StatusJamKerjaMutation@restore"
+        )
     forceDeleteStatusJamKerja(id: ID!): StatusJamKerja
         @field(
             resolver: "App\\GraphQL\\StatusJamKerja\\Mutations\\StatusJamKerjaMutation@forceDelete"
