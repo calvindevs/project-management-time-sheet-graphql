@@ -12,35 +12,41 @@ type UserProfile {
     updated_at: DateTime
     deleted_at: DateTime
 
-    user: User @belongsTo
-    bagian: Bagian @belongsTo
-    level: Level @belongsTo
-    status: Status @belongsTo
-    proyek_user: [ProyekUser!]! @hasMany(relation: "proyekUser")
-    lembur: [Lembur!]! @hasMany
-    jam_kerja: [JamKerja!]! @hasMany(relation: "jamKerja")
-    jam_per_tanggal: [JamPerTanggal!]! @hasMany(relation: "jamPerTanggal")
+    user: User @belongsTo(relation: "user")
+    bagian: Bagian @belongsTo(relation: "bagian")
+    level: Level @belongsTo(relation: "level")
+    status: Status @belongsTo(relation: "status")
 }
 
-input CreateUserProfileInput {
-    user_id: ID!
+type UserProfilePaginator {
+    data: [UserProfile!]!
+    paginatorInfo: PageInfo
+}
+
+input CreateUserWithProfileInput {
+    name: String!
+    email: String!
+    password: String!
     nama_lengkap: String!
     nrp: String!
     alamat: String
-    foto: String
-    bagian_id: ID
-    level_id: ID
-    status_id: ID
+    foto: Upload
+    bagian_id: ID!
+    level_id: ID!
+    status_id: ID!
 }
 
-input UpdateUserProfileInput {
-    nama_lengkap: String
-    nrp: String
+input UpdateUserWithProfileInput {
+    name: String!
+    email: String!
+    password: String
+    nama_lengkap: String!
+    nrp: String!
     alamat: String
-    foto: String
-    bagian_id: ID
-    level_id: ID
-    status_id: ID
+    foto: Upload
+    bagian_id: ID!
+    level_id: ID!
+    status_id: ID!
 }
 
 extend type Query {
@@ -50,24 +56,49 @@ extend type Query {
     userProfile(id: ID! @eq): UserProfile
         @find(model: "App\\Models\\UserProfile\\UserProfile")
 
-    userProfileByNama(
-        nama_lengkap: String! @where(operator: "like", key: "nama_lengkap")
-    ): [UserProfile!]! @all(model: "App\\Models\\UserProfile\\UserProfile")
+    allUserProfileArsip: [UserProfile!]!
+        @field(
+            resolver: "App\\GraphQL\\UserProfile\\Queries\\UserProfileQuery@allArsip"
+        )
 
-    userProfileByAlamat(
-        alamat: String! @where(operator: "like", key: "alamat")
-    ): [UserProfile!]! @all(model: "App\\Models\\UserProfile\\UserProfile")
+    userProfileArsip(id: ID!): UserProfile
+        @field(
+            resolver: "App\\GraphQL\\UserProfile\\Queries\\UserProfileQuery@findArsip"
+        )
+
+    userProfileArsipByNama(nama: String!): [UserProfile!]!
+        @field(
+            resolver: "App\\GraphQL\\UserProfile\\Queries\\UserProfileQuery@searchArsipByNama"
+        )
+
+    allUserProfilePaginate(
+        search: String
+        first: Int
+        page: Int
+    ): UserProfilePaginator
+        @field(
+            resolver: "App\\GraphQL\\UserProfile\\Queries\\UserProfileQuery@allPaginate"
+        )
 }
 
 extend type Mutation {
-    createUserProfile(input: CreateUserProfileInput! @spread): UserProfile
-        @create(model: "App\\Models\\UserProfile\\UserProfile")
-    updateUserProfile(
-        id: ID! @eq(key: "id")
-        input: UpdateUserProfileInput! @spread
-    ): UserProfile @update(model: "App\\Models\\UserProfile\\UserProfile")
-    deleteUserProfile(id: ID! @eq(key: "id")): UserProfile
-        @delete(model: "App\\Models\\UserProfile\\UserProfile")
+    createUserWithProfile(
+        input: CreateUserWithProfileInput! @spread
+    ): UserProfile
+        @field(
+            resolver: "App\\GraphQL\\UserProfile\\Mutations\\UserProfileMutation@create"
+        )
+    updateUserWithProfile(
+        id: ID!
+        input: UpdateUserWithProfileInput! @spread
+    ): UserProfile
+        @field(
+            resolver: "App\\GraphQL\\UserProfile\\Mutations\\UserProfileMutation@update"
+        )
+    deleteUserProfile(id: ID!): UserProfile
+        @field(
+            resolver: "App\\GraphQL\\UserProfile\\Mutations\\UserProfileMutation@delete"
+        )
     restoreUserProfile(id: ID!): UserProfile
         @field(
             resolver: "App\\GraphQL\\UserProfile\\Mutations\\UserProfileMutation@restore"

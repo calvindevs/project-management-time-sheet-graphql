@@ -1,14 +1,14 @@
-<aside
-    class="flex h-screen w-64 flex-col border-r border-blue-800 bg-gradient-to-b from-blue-900 via-blue-900 to-blue-950 p-4">
+<aside class="flex h-screen w-64 flex-col border-r border-blue-800 bg-blue-600 p-4">
     <h2 class="mb-4 border-b border-blue-700 pb-4 text-xl font-bold text-white">Menu</h2>
     <ul class="space-y-1">
         {{-- Dashboard --}}
         <li>
             <a href="/dashboard"
-                class="group flex items-center gap-3 rounded-lg px-3 py-2.5 transition {{ request()->routeIs('dashboard.*') ? 'bg-blue-700 font-semibold text-white shadow-sm' : 'text-blue-400 hover:text-white' }}">
+                class="group flex items-center gap-3 rounded-lg px-3 py-2.5 transition {{ request()->is('dashboard*') ? 'bg-blue-700 font-semibold text-white shadow-sm' : 'text-blue-400 hover:text-white' }}">
                 <span>Dashboard</span>
             </a>
         </li>
+
         {{-- Bagian --}}
         <li class="mb-2">
             <a href="{{ route('bagian.index') }}"
@@ -56,6 +56,13 @@
             <a href="{{ route('proyek.index') }}"
                 class="group flex items-center gap-3 rounded-lg px-3 py-2.5 transition {{ request()->routeIs('proyek.*') ? 'bg-blue-700 font-semibold text-white shadow-sm' : 'text-blue-400 hover:text-white' }}">
                 <span>Proyek</span>
+            </a>
+        </li>
+        {{-- User Profile --}}
+        <li class="mb-2">
+            <a href="{{ route('users-profile.index') }}"
+                class="group flex items-center gap-3 rounded-lg px-3 py-2.5 transition {{ request()->routeIs('users-profile.*') ? 'bg-blue-700 font-semibold text-white shadow-sm' : 'text-blue-400 hover:text-white' }}">
+                <span>Pengguna</span>
             </a>
         </li>
     </ul>
