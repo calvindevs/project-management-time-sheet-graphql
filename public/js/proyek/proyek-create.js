@@ -1,4 +1,8 @@
 async function openAddProyekModal() {
+    renderTeamChecklist("addTeamList", "addTeamCheckbox", []);
+    const ketContainer = document.getElementById("addKeteranganContainer");
+    if (ketContainer) ketContainer.innerHTML = "";
+
     openModal("modalAdd", "addProyekKode");
     const kodeInput = document.getElementById("addProyekKode");
     if (kodeInput) kodeInput.value = "Memuat...";
@@ -21,7 +25,10 @@ function closeAddProyekModal() {
         "addProyekNama",
         "addProyekTanggal",
         "addProyekNamaSekolah",
+        "filterAddTeam",
     ]);
+    const ketContainer = document.getElementById("addKeteranganContainer");
+    if (ketContainer) ketContainer.innerHTML = "";
 }
 
 async function createProyek(event) {
@@ -38,9 +45,15 @@ async function createProyek(event) {
         return;
     }
 
+    const user_profile_ids = Array.from(
+        document.querySelectorAll('input[name="addTeamCheckbox"]:checked'),
+    ).map((el) => el.value);
+
+    const keterangans = collectKeteranganRows("addKeteranganContainer");
+
     const mutation = `
-        mutation {
-            createProyek(input: {kode: "${kode}", nama: "${nama}", tanggal: "${tanggal}", nama_sekolah: "${nama_sekolah}"}) {
+        mutation($input: CreateProyekInput!) {
+            createProyek(input: $input) {
                 id
                 kode
                 nama
@@ -50,7 +63,16 @@ async function createProyek(event) {
         }
     `;
 
-    await fetchGraphQL(mutation);
+    await fetchGraphQL(mutation, {
+        input: {
+            kode,
+            nama,
+            tanggal,
+            nama_sekolah,
+            user_profile_ids,
+            keterangans,
+        },
+    });
 
     closeAddProyekModal();
     loadProyekDataPaginate(currentPage);

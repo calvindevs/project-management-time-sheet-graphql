@@ -7,7 +7,7 @@ type ProyekUser {
     deleted_at: DateTime
 
     proyek: Proyek @belongsTo
-    user_profile: UserProfile @belongsTo(relation: "userProfile")
+    userProfile: UserProfile @belongsTo(relation: "userProfile")
 }
 
 input CreateProyekUserInput {

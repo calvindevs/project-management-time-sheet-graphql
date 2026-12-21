@@ -27,9 +27,9 @@ class Proyek extends Model
         'deleted_at' => 'datetime'
     ];
 
-    public function proyekUsers()
+    public function proyekUser()
     {
-        return $this->hasMany(ProyekUser::class);
+        return $this->hasMany(ProyekUser::class, 'proyek_id');
     }
 
     public function lembur()
@@ -42,9 +42,13 @@ class Proyek extends Model
         return $this->hasMany(JamKerja::class);
     }
 
-    public function keterangan(){
-        return $this->hasMany(Keterangan::class);
+    public function keterangan()
+    {
+        return $this->hasMany(Keterangan::class, 'proyek_id');
     }
 
-    public function jamPerTanggal() { return $this->hasMany(JamPerTanggal::class); }
+    public function jamPerTanggal()
+    {
+        return $this->hasMany(JamPerTanggal::class);
+    }
 }

@@ -30,15 +30,16 @@
                 <thead class="bg-gray-200">
                     <tr>
                         <th class="border border-black p-2">#</th>
-                        <th class="border border-black p-2">Kode</th>
+                        <th class="border border-black p-2">Kode Proyek</th>
                         <th class="border border-black p-2">Nama Proyek</th>
                         <th class="border border-black p-2">Tanggal</th>
                         <th class="border border-black p-2">Nama Sekolah</th>
-                        <th class="border border-black p-2">Dibuat</th>
-                        <th class="border border-black p-2">Diupdate</th>
+                        <th class="border border-black p-2">Ditugaskan Ke</th>
+                        <th class="border border-black p-2">Keterangan Bagian</th>
                         <th class="border border-black p-2">Aksi</th>
                     </tr>
                 </thead>
+
                 <tbody id="dataProyek"></tbody>
             </table>
         </div>
@@ -48,7 +49,7 @@
                 <thead class="bg-gray-200">
                     <tr>
                         <th class="border border-black p-2">#</th>
-                        <th class="border border-black p-2">Kode</th>
+                        <th class="border border-black p-2">Kode Proyek</th>
                         <th class="border border-black p-2">Nama Proyek</th>
                         <th class="border border-black p-2">Tanggal</th>
                         <th class="border border-black p-2">Nama Sekolah</th>

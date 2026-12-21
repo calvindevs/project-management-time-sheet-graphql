@@ -4,3 +4,18 @@ show tab data arsip blm selesai, arsip ga jalan, add user ga jalan
 
 
 baca kode nya bsok copas ai smua, perbaiki ui dari create modal user profile sama edit modalnya masih banyak bug
+
+
+buat uxnya proyek, proyek nanti ada 3 inputan proyek, proyek user dan keterangan dalam 1 modal form
+
+Pesan / Diskusi (pesan + jenis_pesan + parent_id)
+Parent: pesan (pesan utama dengan parent_id = null) + memilih jenis_id dari dropdown jenis_pesan.
+Child: pesan balasan (mengisi parent_id milik pesan utama).
+UX: Di menu Pesan ada form buat pesan baru (pilih penerima & jenis pesan), sedangkan balasan langsung diketik di bawah kartu pesan utama (thread).
+2. Kelompok Operasional Harian (Transaksional / Input Rutin)
+Jam Kerja (jam_kerja) — Menu Utama Karyawan
+UX: 1 modal input harian. Dropdown Proyek otomatis menyaring proyek yang terhubung dengan karyawan login (lewat proyek_user), dan dropdown Aktivitas otomatis menyaring WBS sesuai bagian_id karyawan.
+Lembur (lembur) — Tab ke-2 di Menu Jam Kerja / Timesheet
+UX: Tidak perlu menu sidebar terpisah. Taruh di sebelah tab Jam Kerja dengan form sederhana: pilih proyek_id, tanggal, dan keterangan/jam lembur.
+Jam Per Tanggal (jam_per_tanggal) — Otomatis oleh Backend (Tanpa Form Input)
+UX: Tabel ini adalah tabel rekap total jam kerja karyawan per proyek per tanggal. Jangan buat form CRUD manual untuk tabel ini—buat backend otomatis menjumlahkan/update jam_per_tanggal setiap kali jam_kerja di-create/update/delete, lalu tampilkan sebagai tabel rekap / kalender mingguan saja.

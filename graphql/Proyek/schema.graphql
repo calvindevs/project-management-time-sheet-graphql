@@ -8,11 +8,11 @@ type Proyek {
     updated_at: DateTime
     deleted_at: DateTime
 
-    proyek_user: [ProyekUser!]! @hasMany(relation: "proyekUsers")
+    proyekUser: [ProyekUser!]! @hasMany(relation: "proyekUser")
     lembur: [Lembur!]! @hasMany
-    jam_kerja: [JamKerja!]! @hasMany(relation: "jamKerja")
-    keterangan: [Keterangan!]! @hasMany
-    jam_per_tanggal: [JamPerTanggal!]! @hasMany(relation: "jamPerTanggal")
+    jamKerja: [JamKerja!]! @hasMany(relation: "jamKerja")
+    keterangan: [Keterangan!]! @hasMany(relation: "keterangan")
+    jamPerTanggal: [JamPerTanggal!]! @hasMany(relation: "jamPerTanggal")
 }
 
 type ProyekPaginator {
@@ -20,11 +20,18 @@ type ProyekPaginator {
     paginatorInfo: PageInfo
 }
 
+input KeteranganItemInput {
+    bagian_id: ID!
+    tanggal: Date!
+}
+
 input CreateProyekInput {
     kode: String!
     nama: String!
     tanggal: Date!
     nama_sekolah: String!
+    user_profile_ids: [ID!]
+    keterangans: [KeteranganItemInput!]
 }
 
 input UpdateProyekInput {
@@ -32,6 +39,8 @@ input UpdateProyekInput {
     nama: String
     tanggal: Date
     nama_sekolah: String
+    user_profile_ids: [ID!]
+    keterangans: [KeteranganItemInput!]
 }
 
 extend type Query {
@@ -68,13 +77,17 @@ extend type Query {
 
 extend type Mutation {
     createProyek(input: CreateProyekInput! @spread): Proyek
-        @create(model: "App\\Models\\Proyek\\Proyek")
-    updateProyek(
-        id: ID! @eq(key: "id")
-        input: UpdateProyekInput! @spread
-    ): Proyek @update(model: "App\\Models\\Proyek\\Proyek")
-    deleteProyek(id: ID! @eq(key: "id")): Proyek
-        @delete(model: "App\\Models\\Proyek\\Proyek")
+        @field(
+            resolver: "App\\GraphQL\\Proyek\\Mutations\\ProyekMutation@create"
+        )
+    updateProyek(id: ID!, input: UpdateProyekInput! @spread): Proyek
+        @field(
+            resolver: "App\\GraphQL\\Proyek\\Mutations\\ProyekMutation@update"
+        )
+    deleteProyek(id: ID!): Proyek
+        @field(
+            resolver: "App\\GraphQL\\Proyek\\Mutations\\ProyekMutation@delete"
+        )
     restoreProyek(id: ID!): Proyek
         @field(
             resolver: "App\\GraphQL\\Proyek\\Mutations\\ProyekMutation@restore"
@@ -84,3 +97,4 @@ extend type Mutation {
             resolver: "App\\GraphQL\\Proyek\\Mutations\\ProyekMutation@forceDelete"
         )
 }
+    
