@@ -18,5 +18,6 @@ Route::middleware('auth')->group(function () {
     Route::view('/aktivitas', 'aktivitas.index')->name('aktivitas.index');
     Route::view('/proyek', 'proyek.index')->name('proyek.index');
     Route::view('/users-profile', 'users-profile.index')->name('users-profile.index');
+    Route::view('/jenis-pesan', 'jenis-pesan.index')->name('jenis-pesan.index');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });

@@ -30,6 +30,13 @@
                 <span>Status</span>
             </a>
         </li>
+        {{-- Status --}}
+        <li class="mb-2">
+            <a href="{{ route('jenis-pesan.index') }}"
+                class="group flex items-center gap-3 rounded-lg px-3 py-2.5 transition {{ request()->routeIs('jenis-pesan.*') ? 'bg-blue-700 font-semibold text-white shadow-sm' : 'text-blue-400 hover:text-white' }}">
+                <span>Jenis Pesan</span>
+            </a>
+        </li>
         {{-- Mode Jam Kerja --}}
         <li class="mb-2">
             <a href="{{ route('mode-jam-kerja.index') }}"

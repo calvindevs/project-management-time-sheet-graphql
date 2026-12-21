@@ -26,6 +26,25 @@ extend type Query {
     JenisPesanByNama(
         nama: String! @where(operator: "like", key: "nama")
     ): [JenisPesan!]! @all(model: "App\\Models\\JenisPesan\\JenisPesan")
+
+    allJenisPesanArsip: [JenisPesan!]!
+        @field(
+            resolver: "App\\GraphQL\\JenisPesan\\Queries\\JenisPesanQuery@allArsip"
+        )
+
+    jenisPesanArsipByNama(nama: String!): [JenisPesan!]!
+        @field(
+            resolver: "App\\GraphQL\\JenisPesan\\Queries\\JenisPesanQuery@searchArsipByNama"
+        )
+
+    allJenisPesanPaginate(
+        search: String
+        first: Int
+        page: Int
+    ): JenisPesanPaginator
+        @field(
+            resolver: "App\\GraphQL\\JenisPesan\\Queries\\JenisPesanQuery@allPaginate"
+        )
 }
 
 extend type Mutation {

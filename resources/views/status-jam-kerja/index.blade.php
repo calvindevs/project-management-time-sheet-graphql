@@ -84,3 +84,24 @@
     <script src="{{ asset('js/status-jam-kerja/status-jam-kerja-create.js') }}"></script>
     <script src="{{ asset('js/status-jam-kerja/status-jam-kerja-edit.js') }}"></script>
 @endpush
+
+<script>
+    function showTab(tab) {
+        const tabAktif = document.getElementById("tabAktif");
+        const tabArsip = document.getElementById("tabArsip");
+        const tableAktif = document.getElementById("tableAktif")
+        const tableArsip = document.getElementById("tableArsip")
+
+        if (tab === 'aktif') {
+            tabAktif.classList.replace('bg-slate-600', 'bg-blue-600');
+            tabArsip.classList.replace('bg-blue-600', 'bg-slate-600');
+            tableAktif.classList.remove('hidden');
+            tableArsip.classList.add('hidden');
+        } else {
+            tabArsip.classList.replace('bg-slate-600', 'bg-blue-600');
+            tabAktif.classList.replace('bg-blue-600', 'bg-slate-600');
+            tableArsip.classList.remove('hidden');
+            tableAktif.classList.add('hidden');
+        }
+    }
+</script>
