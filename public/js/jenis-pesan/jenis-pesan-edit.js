@@ -23,15 +23,15 @@ async function updateJenisPesan(event) {
     }
 
     const mutation = `
-        mutation($id: ID!, $nama: String!) {
-            updateJenisPesan(id: $id, nama: $nama) {
+        mutation($id: ID!, $input: UpdateJenisPesanInput!) {
+            updateJenisPesan(id: $id, input: $input) {
                 id
                 nama
             }
         }
     `;
 
-    await fetchGraphQL(mutation, { id, nama });
+    await fetchGraphQL(mutation, { id, input: {nama} });
 
     closeEditJenisPesanModal();
     loadJenisPesanDataPaginate(currentPage);

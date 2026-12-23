@@ -16,15 +16,17 @@ async function createJenisPesan(event) {
     }
 
     const mutation = `
-        mutation($nama: String!) {
-            createJenisPesan(nama: $nama) {
+        mutation($input: CreateJenisPesanInput!) {
+            createJenisPesan(input: $input) {
                 id
                 nama
             }
         }
     `;
 
-    await fetchGraphQL(mutation, { nama });
+    await fetchGraphQL(mutation, {
+        input: { nama },
+    });
 
     closeAddJenisPesanModal();
     loadJenisPesanDataPaginate(currentPage);

@@ -24,7 +24,7 @@ async function loadJenisPesanDataPaginate(page = 1) {
                     lastPage
                     perPage
                     total
-                    hasMorePage
+                    hasMorePage 
                 }
             }
         }

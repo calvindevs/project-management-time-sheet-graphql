@@ -8,6 +8,19 @@ type JenisPesan {
     pesan: [Pesan!]! @hasMany
 }
 
+type JenisPesanPaginator {
+    data: [JenisPesan!]!
+    paginatorInfo: JenisPesanPaginatorInfo!
+}
+
+type JenisPesanPaginatorInfo {
+    currentPage: Int!
+    lastPage: Int!
+    perPage: Int!
+    total: Int!
+    hasMorePage: Boolean!
+}
+
 input CreateJenisPesanInput {
     nama: String!
 }
